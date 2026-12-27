@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>동사 변화</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1f4fd8"><link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="A practice quiz for English verb forms. The learner sees a base verb and types its past and past participle forms, then gets instant marking and a score with the missed words listed. Covers 78 common irregular verbs plus a few regular verbs, like a flashcard drill for verb tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#141a2b);--card:light-dark(#ffffff,#1d2540);--ink:light-dark(#1b2238,#eef1fa);--mute:light-dark(#5d6680,#a8b0c8);--line:light-dark(#d8dbe6,#34406a);--blue:light-dark(#1f4fd8,#7fa2ff);--red:light-dark(#d62a2a,#ff7a7a);--ok:light-dark(#1d8a4e,#5fd394);--band:light-dark(#1f4fd8,#22307a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+button,input{font:inherit}
+button{min-height:48px;border-radius:12px;border:0;padding:0 20px;font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);color:#fff}.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff;padding:22px 16px 26px}
+header div{max-width:640px;margin:auto}
+header h1{margin:0;font-size:34px;line-height:1.05}
+header p{margin:6px 0 0;opacity:.85;font-size:15px}
+main{max-width:640px;margin:-14px auto 40px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgb(0 0 0/.06)}
+</style>
+<header><div><h1>동사 변화</h1><p>규칙을 공부하고, 테스트로 확인해 보세요</p></div></header>
+<main>
+
+<style>
+#guide{display:none}
+#guide h2{margin:0 0 6px;font-size:22px}
+#guide .lead{margin:0 0 16px;color:var(--mute);font-size:15px}
+#instBtn{width:100%;margin-bottom:16px;display:none}
+.how2{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.how2 h3{margin:0 0 8px;font-size:16px}
+.how2 ol{margin:0;padding-left:1.3em;line-height:1.8;font-size:15px}
+.how2 b{color:var(--blue)}
+.chk{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:600;color:var(--ink);margin:16px 0 12px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:0;accent-color:var(--blue)}
+#gStart{width:100%;font-size:18px}
+#gStart:disabled{opacity:.4;cursor:default}
+</style>
+<section id="guide" class="card">
+  <h2>먼저 앱을 설치해 주세요</h2>
+  <p class="lead">홈 화면에 설치하면 앱처럼 아이콘을 눌러 바로 열 수 있어요.</p>
+  <button id="instBtn" class="pri">바로 설치하기</button>
+  <div class="how2"><h3>크롬에서 열었다면</h3><ol><li>오른쪽 위 <b>⋮ (점 세 개)</b>를 눌러요</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요</li><li><b>설치</b>를 눌러요</li></ol></div>
+  <div class="how2"><h3>삼성 인터넷에서 열었다면</h3><ol><li>아래쪽 <b>☰ (메뉴)</b>를 눌러요</li><li><b>페이지 추가</b> → <b>홈 화면</b>을 눌러요</li><li><b>추가</b>를 눌러요</li></ol></div>
+  <label class="chk"><input type="checkbox" id="gDone">홈 화면에 앱 설치를 마쳤어요</label>
+  <button id="gStart" class="pri" disabled>시작하기</button>
+</section>
+
+<style>
+#entry{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}#entry>div{flex:1}#entry>button{flex:none}#entry div{flex:1}#entry button{flex:none}
+#entry h2{margin:0;font-size:20px}#entry p{margin:2px 0 0;color:var(--mute);font-size:14px}
+#study{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.tabs button{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.rule{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.rule h3{margin:0 0 4px;font-size:17px}.rule .how{color:var(--blue);font-weight:700;margin-bottom:6px}
+.rule .ex{line-height:1.8}.rule u{color:var(--red);text-decoration:none;font-weight:700}
+.warn{background:color-mix(in srgb,#f5b800 18%,transparent);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15px}
+.note{font-size:15px;color:var(--mute);line-height:1.7}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ctl button{min-height:44px;padding:0 14px;font-size:15px;background:transparent;border:2px solid var(--line);color:var(--ink)}
+.ctl button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.grp{margin:18px 0 6px;font-size:16px}.grp small{color:var(--mute);font-weight:400}
+.vt{width:100%;border-collapse:collapse;font-size:16px}
+.vt th{font-size:13px;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
+.vt td{padding:8px;border-bottom:1px solid var(--line)}.vt td:first-child{font-weight:700}
+.vt td.ans{color:var(--blue);cursor:pointer}
+.hide td.ans{color:transparent;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:6px;background-clip:padding-box}
+.hide td.ans.show{color:var(--blue);background:none}
+#back{width:100%;margin-top:16px}
+</style>
+<section id="entry" class="card"><div><h2>학습 모드</h2><p>규칙 동사 만드는 법과 불규칙 동사표</p></div><button id="toStudy" class="pri">공부하기</button></section>
+<section id="study" class="card">
+  <div class="tabs" role="tablist"><button id="tR" role="tab" aria-selected="true">규칙 동사</button><button id="tI" role="tab" aria-selected="false">불규칙 동사</button></div>
+  <div id="pR">
+    <p class="note">규칙 동사는 <b>과거형 = 과거분사형</b>이에요. <br>예: walk - walked - walked</p>
+    <div class="rule"><h3>① 대부분의 동사</h3><div class="how">+ -ed</div><div class="ex">walk → walk<u>ed</u><br>help → help<u>ed</u><br>play → play<u>ed</u></div></div>
+    <div class="rule"><h3>② -e로 끝나는 동사</h3><div class="how">+ -d만</div><div class="ex">like → like<u>d</u><br>move → move<u>d</u><br>live → live<u>d</u></div></div>
+    <div class="rule"><h3>③ 자음 + y로 끝나는 동사</h3><div class="how">y를 i로 바꾸고 + -ed</div><div class="ex">study → stud<u>ied</u><br>cry → cr<u>ied</u><br>try → tr<u>ied</u></div><div class="warn">⚠ 모음(a, e, i, o, u) + y는 그냥 -ed! play → play<u>ed</u>, stay → stay<u>ed</u></div></div>
+    <div class="rule"><h3>④ 모음 1개 + 자음 1개로 끝나는 짧은 동사</h3><div class="how">끝 자음을 한 번 더 쓰고 + -ed</div><div class="ex">stop → sto<u>pped</u><br>plan → pla<u>nned</u><br>drop → dro<u>pped</u></div><div class="warn">⚠ 모음이 2개(ai, ee 등)면 그냥 -ed! rain → rain<u>ed</u>, need → need<u>ed</u></div></div>
+    <p class="note">모음: a, e, i, o, u · 자음: 나머지 글자 (b, c, d, p, t, y …)</p>
+  </div>
+  <div id="pI" style="display:none">
+    <div class="ctl"><button id="oBook" aria-pressed="true">교재 순서</button><button id="oGrp" aria-pressed="false">모양별로 묶기</button><button id="oHide" aria-pressed="false">답 가리기</button></div>
+    <p class="note" id="hideNote" style="display:none">가려진 칸을 누르면 답이 보여요.</p>
+    <div id="irrList"></div>
+  </div>
+  <button id="back" class="sec">처음으로</button>
+</section>
+
+<style>
+#start h2{margin:0 0 12px;font-size:20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;text-align:left;background:transparent;border:2px solid var(--line);color:var(--ink)}
+.opt small{color:var(--mute);font-weight:400}
+.opt[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}
+#go{width:100%;margin-top:16px;font-size:18px}
+#hist{margin-top:18px;font-size:14px;color:var(--mute)}
+#hist b{color:var(--ink)}
+#sent{margin-top:14px;font-size:14px;color:var(--mute)}
+</style>
+<section id="start" class="card">
+  <h2 style="margin:0 0 12px;font-size:20px">테스트 모드</h2><label for="nm" style="display:block;margin-bottom:16px">이름<input id="nm" placeholder="이름을 적어 주세요" autocomplete="off"></label>
+  <h2>문제 수 고르기</h2>
+  <div class="opts" id="opts"></div>
+  <button id="go" class="pri">시작하기</button>
+  <div id="hist"></div>
+</section>
+
+<style>
+#quiz{display:none}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 20px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);border:1.5px solid var(--blue);border-radius:99px;padding:1px 10px}
+#verb{font-size:52px;font-weight:700;line-height:1.05;margin:10px 0 2px;overflow-wrap:anywhere}
+#hint{color:var(--mute);font-size:15px;min-height:1.5em}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:18px 0}
+label{font-size:14px;font-weight:600;color:var(--mute)}
+label input{display:block;width:100%;margin-top:4px;font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input.right{border-color:var(--ok)}input.wrong{border-color:var(--red)}
+.fix{display:block;font-size:15px;font-weight:700;color:var(--blue);min-height:1.5em;margin-top:4px}
+#act{width:100%;font-size:18px}
+#msg{font-weight:700;text-align:center;min-height:1.6em;margin-bottom:8px}
+#quit{margin-top:14px;width:100%;min-height:44px}
+</style>
+<section id="quiz" class="card">
+  <div class="top"><span id="cnt"></span><span id="sc"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <span class="tag" id="kind"></span>
+  <div id="verb"></div><div id="hint"></div>
+  <form id="f" class="fields" autocomplete="off">
+    <label>과거 (v했다)<input id="p1" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="fix" id="f1"></span></label>
+    <label>과거분사 (v된, 이미 v한)<input id="p2" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="fix" id="f2"></span></label>
+  </form>
+  <div id="msg"></div>
+  <button id="act" class="pri">확인</button>
+  <button id="quit" class="sec">그만하고 결과 보기</button>
+</section>
+
+<style>
+#res{display:none;text-align:center}
+#big{font-size:64px;font-weight:700;line-height:1;color:var(--blue);margin:8px 0}
+#rlab{color:var(--mute)}
+#wl{text-align:left;margin:20px 0;display:grid;gap:8px}
+.w{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:16px}
+.w b{font-size:17px}.w s{color:var(--red)}.w em{font-style:normal;color:var(--blue);font-weight:700}
+.btns{display:grid;gap:10px}
+</style>
+<section id="res" class="card">
+  <div id="rlab">점수</div>
+  <div id="big"></div>
+  <div id="rsub"></div>
+  <div id="wl"></div><div id="sent"></div>
+  <div class="btns" style="margin-top:8px"><button id="again" class="pri">틀린 것만 다시 풀기</button><button id="home" class="sec">처음으로</button></div>
+</section>
+</main>
+
+<script>
+{
+// ▼ 구글 시트 Apps Script 웹 앱 주소를 따옴표 안에 붙여넣기
+const SHEET_URL="https://script.google.com/macros/s/AKfycbx1B1k3dMtN87xwyOxBPrk-pqpTM3vupcYp5Rvhtw6pmQ1X62JLkCpQ3cfzWn2MkNY-/exec";
+const IRR="become became become|begin began begun|blow blew blown|break broke broken|bring brought brought|build built built|buy bought bought|catch caught caught|choose chose chosen|cost cost cost|cut cut cut|do did done|draw drew drawn|drink drank drunk|drive drove driven|eat ate eaten|fall fell fallen|feed fed fed|feel felt felt|fight fought fought|find found found|fly flew flown|forget forgot forgotten|freeze froze frozen|get got got/gotten|give gave given|go went gone|grow grew grown|have had had|hear heard heard|hide hid hidden|hit hit hit|hold held held|hurt hurt hurt|keep kept kept|know knew known|lead led led|leave left left|lend lent lent|let let let|lie lay lain|lose lost lost|make made made|meet met met|pay paid paid|put put put|read read read|ride rode ridden|ring rang rung|rise rose risen|run ran run|say said said|see saw seen|sell sold sold|send sent sent|set set set|shake shook shaken|steal stole stolen|shoot shot shot|show showed shown|shut shut shut|sing sang sung|sit sat sat|sleep slept slept|speak spoke spoken|spend spent spent|stand stood stood|swim swam swum|take took taken|teach taught taught|tear tore torn|tell told told|think thought thought|throw threw thrown|understand understood understood|wear wore worn|win won won|write wrote written".split("|").map(s=>{const[v,a,b]=s.split(" ");return{v,a:[a],b:b.split("/"),r:0}});
+const REG="help helped|move moved|study studied|stop stopped|walk walked|like liked|cry cried|plan planned|play played|try tried|drop dropped|visit visited|live lived|stay stayed|watch watched|use used|carry carried|enjoy enjoyed|shop shopped|hug hugged".split("|").map(s=>{const[v,a]=s.split(" ");return{v,a:[a],b:[a],r:1}});
+const HINT={lie:"(눕다)",read:"과거·과거분사는 [red]로 읽어요"};
+const OPTS=[{k:"all",t:"전체 83문제",d:"불규칙 78 + 규칙 5"},{k:"40",t:"40문제",d:"랜덤으로 섞어서"},{k:"20",t:"20문제",d:"짧게 연습"}];
+const $=i=>document.getElementById(i);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/\[.*?\]/g,"").replace(/\s+/g," ").trim();
+const all=[...IRR,...REG];const find=v=>all.find(x=>x.v===v);
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let S={view:"start",mode:"all",list:[],i:0,ok:0,done:0,wrong:[],checked:false};
+const show=v=>{S.view=v;for(const s of["guide","entry","start","quiz","res","study"])$(s).style.display=(s===v||(s==="entry"&&v==="start"))?(s==="entry"?"flex":"block"):"none";window.scrollTo(0,0)};
+function drawOpts(){$("opts").innerHTML=OPTS.map(o=>`<button class="opt" data-k="${o.k}" aria-pressed="${S.mode===o.k}"><span>${o.t}</span><small>${o.d}</small></button>`).join("")}
+function drawHist(){const h=ls.get("vt-hist",[]);$("hist").innerHTML=h.length?"최근 기록<br>"+h.slice(0,5).map(x=>`${x.d} · <b>${x.s}/${x.n}</b>`).join("<br>"):""}
+function begin(list){S.list=list;S.i=0;S.ok=0;S.done=0;S.wrong=[];S.checked=false;show("quiz");drawQ()}
+function newSet(){const reg=shuf(REG).slice(0,5);let l=shuf([...IRR,...reg]);if(S.mode!=="all")l=l.slice(0,+S.mode);begin(l.map(x=>x.v))}
+function drawQ(){const q=find(S.list[S.i]);$("cnt").textContent=`${S.i+1} / ${S.list.length}`;$("sc").textContent=`맞힌 문제 ${S.ok}`;$("prog").style.width=S.i/S.list.length*100+"%";
+$("kind").textContent=q.r?"규칙":"불규칙";$("verb").textContent=q.v;$("hint").textContent=HINT[q.v]||"";
+for(const n of[1,2]){const e=$("p"+n);e.value="";e.className="";e.readOnly=false;$("f"+n).textContent=""}
+$("msg").textContent="";$("act").textContent="확인";S.checked=false;$("p1").focus()}
+function check(){const q=find(S.list[S.i]);const a=[$("p1").value,$("p2").value];
+if(!a[0].trim()&&!a[1].trim()){$("msg").textContent="답을 적어 주세요";$("msg").style.color="var(--mute)";return}
+const r1=q.a.includes(norm(a[0])),r2=q.b.includes(norm(a[1]));
+[[1,r1,q.a],[2,r2,q.b]].forEach(([n,r,ans])=>{const e=$("p"+n);e.className=r?"right":"wrong";e.readOnly=true;$("f"+n).textContent=r?"":"정답: "+ans.join(" / ")});
+S.done++;if(r1&&r2){S.ok++;$("msg").textContent="정답이에요!";$("msg").style.color="var(--ok)"}
+else{S.wrong.push({v:q.v,a:a.map(x=>x.trim())});$("msg").textContent="아쉬워요. 파란 글씨를 확인하세요";$("msg").style.color="var(--red)"}
+$("sc").textContent=`맞힌 문제 ${S.ok}`;$("act").textContent=S.i+1<S.list.length?"다음 문제":"결과 보기";S.checked=true;$("act").focus()}
+function next(){if(S.i+1<S.list.length){S.i++;drawQ()}else finish()}
+function send(){if(!SHEET_URL){$("sent").textContent="(결과 전송 주소가 아직 설정되지 않았어요)";return}
+const q=x=>find(x.v),body={name:S.name||"",total:S.list.length,done:S.done,ok:S.ok,wrong:S.wrong.map(w=>`${w.v}: ${w.a[0]||"-"} / ${w.a[1]||"-"} (정답 ${q(w).a.join("/")} / ${q(w).b.join("/")})`).join("\n")};
+$("sent").textContent="선생님께 결과를 보내는 중…";
+fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(()=>{$("sent").textContent="✔ 선생님께 결과를 보냈어요"}).catch(()=>{$("sent").textContent="결과를 보내지 못했어요. 인터넷 연결을 확인해 주세요"})}
+function finish(){show("res");const n=S.done;$("big").textContent=`${S.ok} / ${n}`;
+$("rsub").textContent=n?(S.ok===n?"모두 맞혔어요! 👏":`틀린 문제 ${S.wrong.length}개`):"푼 문제가 없어요";
+$("wl").innerHTML=S.wrong.map(w=>{const q=find(w.v);const f=(x,c)=>c.includes(norm(x))?`<span>${x}</span>`:`${x?`<s>${x}</s> `:""}<em>${c.join("/")}</em>`;return`<div class="w"><b>${q.v}${q.v==="lie"?" (눕다)":""}</b><span>${f(w.a[0],q.a)} · ${f(w.a[1],q.b)}</span></div>`}).join("");
+$("again").style.display=S.wrong.length?"block":"none";
+$("sent").textContent="";if(n)send();
+if(n){const d=new Date();const h=ls.get("vt-hist",[]);h.unshift({d:`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`,s:S.ok,n});ls.set("vt-hist",h.slice(0,20))}}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b){S.mode=b.dataset.k;drawOpts()}});
+$("go").addEventListener("click",()=>{const n=$("nm").value.trim();if(!n){$("nm").focus();$("nm").placeholder="이름을 먼저 적어 주세요";return}S.name=n;ls.set("vt-name",n);newSet()});
+$("act").addEventListener("click",()=>S.checked?next():check());
+$("f").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(S.checked)next();else if(e.target.id==="p1")$("p2").focus();else check()}});
+$("quit").addEventListener("click",finish);
+$("again").addEventListener("click",()=>begin(shuf(S.wrong.map(w=>w.v))));
+$("home").addEventListener("click",()=>{drawHist();show("start")});
+const GR=[["AAA","세 개가 모두 같아요","A-A-A"],["ABB","과거 = 과거분사","A-B-B"],["ABA","원형 = 과거분사","A-B-A"],["ABC","세 개가 모두 달라요","A-B-C"]];
+const gof=x=>x.v===x.a[0]&&x.a[0]===x.b[0]?"AAA":x.a[0]===x.b[0]?"ABB":x.v===x.b[0]?"ABA":"ABC";
+let SV={grp:false,hide:false};
+const tbl=l=>`<table class="vt"><tr><th>원형</th><th>과거</th><th>과거분사</th></tr>${l.map(x=>`<tr><td>${x.v}${x.v==="lie"?" <small>(눕다)</small>":""}</td><td class="ans">${x.a[0]}${x.v==="read"?" <small>[red]</small>":""}</td><td class="ans">${x.b.join(", ")}${x.v==="read"?" <small>[red]</small>":""}</td></tr>`).join("")}</table>`;
+function drawIrr(){const el=$("irrList");el.className=SV.hide?"hide":"";
+el.innerHTML=SV.grp?GR.map(([k,d,p])=>{const l=IRR.filter(x=>gof(x)===k);return`<h3 class="grp">${p} <small>${d} · ${l.length}개</small></h3>`+tbl(l)}).join(""):tbl(IRR);
+$("oBook").setAttribute("aria-pressed",!SV.grp);$("oGrp").setAttribute("aria-pressed",SV.grp);$("oHide").setAttribute("aria-pressed",SV.hide);$("hideNote").style.display=SV.hide?"block":"none"}
+const tab=r=>{$("pR").style.display=r?"block":"none";$("pI").style.display=r?"none":"block";$("tR").setAttribute("aria-selected",r);$("tI").setAttribute("aria-selected",!r)};
+$("toStudy").addEventListener("click",()=>{show("study");tab(true);drawIrr()});
+$("tR").addEventListener("click",()=>tab(true));$("tI").addEventListener("click",()=>tab(false));
+$("oBook").addEventListener("click",()=>{SV.grp=false;drawIrr()});$("oGrp").addEventListener("click",()=>{SV.grp=true;drawIrr()});
+$("oHide").addEventListener("click",()=>{SV.hide=!SV.hide;drawIrr()});
+$("irrList").addEventListener("click",e=>{const c=e.target.closest("td.ans");if(c)c.classList.toggle("show")});
+$("back").addEventListener("click",()=>{drawHist();show("start")});
+let dp=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("instBtn").style.display="block"});
+addEventListener("appinstalled",()=>{$("gDone").checked=true;$("gStart").disabled=false;$("instBtn").style.display="none"});
+$("instBtn").addEventListener("click",async()=>{if(!dp)return;dp.prompt();const r=await dp.userChoice.catch(()=>null);if(r&&r.outcome==="accepted"){$("gDone").checked=true;$("gStart").disabled=false}dp=null;$("instBtn").style.display="none"});
+$("gDone").addEventListener("change",()=>{$("gStart").disabled=!$("gDone").checked});
+$("gStart").addEventListener("click",()=>{ls.set("vt-guided",true);drawHist();show("start")});
+const isApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+window.claude?.hot?.snapshot?.(()=>S);
+const boot=d=>{$("nm").value=ls.get("vt-name","");drawOpts();drawHist();if(d&&d.view==="quiz"&&d.list?.length){Object.assign(S,d);show("quiz");drawQ()}else if(isApp||ls.get("vt-guided",false)){if(isApp)ls.set("vt-guided",true);show("start")}else show("guide")};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body></html>
