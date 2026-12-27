@@ -108,7 +108,6 @@ main{max-width:640px;margin:-14px auto 40px;padding:0 16px}
   <h2 style="margin:0 0 14px;font-size:20px">테스트 모드</h2>
   <div class="opts" id="opts"></div>
   <button id="go" class="pri">시작하기</button>
-  <div id="hist"></div>
 </section>
 
 <style>
@@ -176,7 +175,7 @@ const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 let S={view:"start",mode:"all",list:[],i:0,ok:0,done:0,wrong:[],checked:false};
 const show=v=>{S.view=v;for(const s of["guide","entry","start","quiz","res","study"])$(s).style.display=(s===v||(s==="entry"&&v==="start"))?(s==="entry"?"flex":"block"):"none";window.scrollTo(0,0)};
 function drawOpts(){$("opts").innerHTML=OPTS.map(o=>`<button class="opt" data-k="${o.k}" aria-pressed="${S.mode===o.k}"><span>${o.t}</span><small>${o.d}</small></button>`).join("")}
-function drawHist(){const h=ls.get("vt-hist",[]);$("hist").innerHTML=h.length?"최근 기록<br>"+h.slice(0,5).map(x=>`${x.d} · <b>${x.s}/${x.n}</b>`).join("<br>"):""}
+function drawHist(){}
 function begin(list){S.list=list;S.i=0;S.ok=0;S.done=0;S.wrong=[];S.checked=false;show("quiz");drawQ()}
 function newSet(){const reg=shuf(REG).slice(0,5);let l=shuf([...IRR,...reg]);if(S.mode!=="all")l=l.slice(0,+S.mode);begin(l.map(x=>x.v))}
 function drawQ(){const q=find(S.list[S.i]);$("cnt").textContent=`${S.i+1} / ${S.list.length}`;$("sc").textContent=`맞힌 문제 ${S.ok}`;$("prog").style.width=S.i/S.list.length*100+"%";
@@ -199,8 +198,7 @@ function finish(){show("res");const n=S.done;$("big").textContent=`${S.ok} / ${n
 $("rsub").textContent=n?(S.ok===n?"모두 맞혔어요! 👏":`틀린 문제 ${S.wrong.length}개`):"푼 문제가 없어요";
 $("wl").innerHTML=S.wrong.map(w=>{const q=find(w.v);const f=(x,c)=>c.includes(norm(x))?`<span>${x}</span>`:`${x?`<s>${x}</s> `:""}<em>${c.join("/")}</em>`;return`<div class="w"><b>${q.v}${q.v==="lie"?" (눕다)":""}</b><span>${f(w.a[0],q.a)} · ${f(w.a[1],q.b)}</span></div>`}).join("");
 $("again").style.display=S.wrong.length?"block":"none";
-$("sent").textContent="";if(n)send();
-if(n){const d=new Date();const h=ls.get("vt-hist",[]);h.unshift({d:`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`,s:S.ok,n});ls.set("vt-hist",h.slice(0,20))}}
+$("sent").textContent="";if(n)send();}
 $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b){S.mode=b.dataset.k;drawOpts()}});
 $("go").addEventListener("click",newSet);
 $("act").addEventListener("click",()=>S.checked?next():check());
