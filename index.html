@@ -105,8 +105,7 @@ main{max-width:640px;margin:-14px auto 40px;padding:0 16px}
 #sent{margin-top:14px;font-size:14px;color:var(--mute)}
 </style>
 <section id="start" class="card">
-  <h2 style="margin:0 0 12px;font-size:20px">테스트 모드</h2><label for="nm" style="display:block;margin-bottom:16px">이름<input id="nm" placeholder="이름을 적어 주세요" autocomplete="off"></label>
-  <h2>문제 수 고르기</h2>
+  <h2 style="margin:0 0 14px;font-size:20px">테스트 모드</h2>
   <div class="opts" id="opts"></div>
   <button id="go" class="pri">시작하기</button>
   <div id="hist"></div>
@@ -193,7 +192,7 @@ else{S.wrong.push({v:q.v,a:a.map(x=>x.trim())});$("msg").textContent="아쉬워�
 $("sc").textContent=`맞힌 문제 ${S.ok}`;$("act").textContent=S.i+1<S.list.length?"다음 문제":"결과 보기";S.checked=true;$("act").focus()}
 function next(){if(S.i+1<S.list.length){S.i++;drawQ()}else finish()}
 function send(){if(!SHEET_URL){$("sent").textContent="(결과 전송 주소가 아직 설정되지 않았어요)";return}
-const q=x=>find(x.v),body={name:S.name||"",total:S.list.length,done:S.done,ok:S.ok,wrong:S.wrong.map(w=>`${w.v}: ${w.a[0]||"-"} / ${w.a[1]||"-"} (정답 ${q(w).a.join("/")} / ${q(w).b.join("/")})`).join("\n")};
+const q=x=>find(x.v),body={total:S.list.length,done:S.done,ok:S.ok,wrong:S.wrong.map(w=>`${w.v}: ${w.a[0]||"-"} / ${w.a[1]||"-"} (정답 ${q(w).a.join("/")} / ${q(w).b.join("/")})`).join("\n")};
 $("sent").textContent="선생님께 결과를 보내는 중…";
 fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(()=>{$("sent").textContent="✔ 선생님께 결과를 보냈어요"}).catch(()=>{$("sent").textContent="결과를 보내지 못했어요. 인터넷 연결을 확인해 주세요"})}
 function finish(){show("res");const n=S.done;$("big").textContent=`${S.ok} / ${n}`;
@@ -203,7 +202,7 @@ $("again").style.display=S.wrong.length?"block":"none";
 $("sent").textContent="";if(n)send();
 if(n){const d=new Date();const h=ls.get("vt-hist",[]);h.unshift({d:`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`,s:S.ok,n});ls.set("vt-hist",h.slice(0,20))}}
 $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b){S.mode=b.dataset.k;drawOpts()}});
-$("go").addEventListener("click",()=>{const n=$("nm").value.trim();if(!n){$("nm").focus();$("nm").placeholder="이름을 먼저 적어 주세요";return}S.name=n;ls.set("vt-name",n);newSet()});
+$("go").addEventListener("click",newSet);
 $("act").addEventListener("click",()=>S.checked?next():check());
 $("f").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(S.checked)next();else if(e.target.id==="p1")$("p2").focus();else check()}});
 $("quit").addEventListener("click",finish);
@@ -231,7 +230,7 @@ $("gDone").addEventListener("change",()=>{$("gStart").disabled=!$("gDone").check
 $("gStart").addEventListener("click",()=>{ls.set("vt-guided",true);drawHist();show("start")});
 const isApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 window.claude?.hot?.snapshot?.(()=>S);
-const boot=d=>{$("nm").value=ls.get("vt-name","");drawOpts();drawHist();if(d&&d.view==="quiz"&&d.list?.length){Object.assign(S,d);show("quiz");drawQ()}else if(isApp||ls.get("vt-guided",false)){if(isApp)ls.set("vt-guided",true);show("start")}else show("guide")};
+const boot=d=>{drawOpts();drawHist();if(d&&d.view==="quiz"&&d.list?.length){Object.assign(S,d);show("quiz");drawQ()}else if(isApp||ls.get("vt-guided",false)){if(isApp)ls.set("vt-guided",true);show("start")}else show("guide")};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
