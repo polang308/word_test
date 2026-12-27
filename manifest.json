@@ -1,6 +1,6 @@
 {
-  "name": "동사 변화",
-  "short_name": "동사 변화",
+  "name": "Word Test",
+  "short_name": "Word Test",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
