@@ -17,13 +17,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 </style></head><body>
 <style>
 header{background:var(--band);color:#fff;padding:22px 16px 26px}
-header div{max-width:640px;margin:auto}
+header>div{max-width:640px;margin:auto;display:flex;align-items:center;gap:12px}
+header .t{flex:1}
+#homeTop{flex:none;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;background:rgb(255 255 255/.18);color:#fff;display:none;align-items:center;justify-content:center}
+#homeTop svg{display:block;width:24px;height:24px}
+#homeTop:active{background:rgb(255 255 255/.3)}
 header h1{margin:0;font-size:34px;line-height:1.05}
 header p{margin:6px 0 0;opacity:.85;font-size:15px}
 main{max-width:640px;margin:-14px auto 40px;padding:0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgb(0 0 0/.06)}
 </style>
-<header><div><h1>단어 테스트</h1><p>영단어를 공부하고, 테스트로 확인해 보세요</p></div></header>
+<header><div><div class="t"><h1>단어 테스트</h1><p>영단어를 공부하고, 테스트로 확인해 보세요</p></div><button id="homeTop" aria-label="처음으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-6h4v6"/></svg></button></div></header>
 <main>
 
 <style>
@@ -173,7 +177,7 @@ const norm=s=>s.toLowerCase().replace(/\[.*?\]/g,"").replace(/\s+/g," ").trim();
 const all=[...IRR,...REG];const find=v=>all.find(x=>x.v===v);
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let S={view:"start",mode:"all",list:[],i:0,ok:0,done:0,wrong:[],checked:false};
-const show=v=>{S.view=v;for(const s of["guide","entry","start","quiz","res","study"])$(s).style.display=(s===v||(s==="entry"&&v==="start"))?(s==="entry"?"flex":"block"):"none";window.scrollTo(0,0)};
+const show=v=>{S.view=v;for(const s of["guide","entry","start","quiz","res","study"])$(s).style.display=(s===v||(s==="entry"&&v==="start"))?(s==="entry"?"flex":"block"):"none";$("homeTop").style.display=(v==="start"||v==="guide")?"none":"flex";window.scrollTo(0,0)};
 function drawOpts(){$("opts").innerHTML=OPTS.map(o=>`<button class="opt" data-k="${o.k}" aria-pressed="${S.mode===o.k}"><span>${o.t}</span><small>${o.d}</small></button>`).join("")}
 function drawHist(){}
 function begin(list){S.list=list;S.i=0;S.ok=0;S.done=0;S.wrong=[];S.checked=false;show("quiz");drawQ()}
@@ -220,6 +224,7 @@ $("oBook").addEventListener("click",()=>{SV.grp=false;drawIrr()});$("oGrp").addE
 $("oHide").addEventListener("click",()=>{SV.hide=!SV.hide;drawIrr()});
 $("irrList").addEventListener("click",e=>{const c=e.target.closest("td.ans");if(c)c.classList.toggle("show")});
 $("back").addEventListener("click",()=>{drawHist();show("start")});
+$("homeTop").addEventListener("click",()=>show("start"));
 let dp=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("instBtn").style.display="block"});
 addEventListener("appinstalled",()=>{$("gDone").checked=true;$("gStart").disabled=false;$("instBtn").style.display="none"});
