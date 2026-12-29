@@ -180,8 +180,8 @@ let S={view:"start",mode:"all",list:[],i:0,ok:0,done:0,wrong:[],checked:false};
 const show=v=>{S.view=v;for(const s of["guide","entry","start","quiz","res","study"])$(s).style.display=(s===v||(s==="entry"&&v==="start"))?(s==="entry"?"flex":"block"):"none";$("homeTop").style.display=(v==="start"||v==="guide")?"none":"flex";window.scrollTo(0,0)};
 function drawOpts(){$("opts").innerHTML=OPTS.map(o=>`<button class="opt" data-k="${o.k}" aria-pressed="${S.mode===o.k}"><span>${o.t}</span><small>${o.d}</small></button>`).join("")}
 function drawHist(){}
-function begin(list){S.list=list;S.i=0;S.ok=0;S.done=0;S.wrong=[];S.checked=false;show("quiz");drawQ()}
-function newSet(){const reg=shuf(REG).slice(0,5);let l=shuf([...IRR,...reg]);if(S.mode!=="all")l=l.slice(0,+S.mode);begin(l.map(x=>x.v))}
+function begin(list,kind){S.kind=kind;S.list=list;S.i=0;S.ok=0;S.done=0;S.wrong=[];S.checked=false;show("quiz");drawQ()}
+function newSet(){const reg=shuf(REG).slice(0,5);let l=shuf([...IRR,...reg]);if(S.mode!=="all")l=l.slice(0,+S.mode);begin(l.map(x=>x.v),"새 시험")}
 function drawQ(){const q=find(S.list[S.i]);$("cnt").textContent=`${S.i+1} / ${S.list.length}`;$("sc").textContent=`맞힌 문제 ${S.ok}`;$("prog").style.width=S.i/S.list.length*100+"%";
 $("kind").textContent=q.r?"규칙":"불규칙";$("verb").textContent=q.v;$("hint").textContent=HINT[q.v]||"";
 for(const n of[1,2]){const e=$("p"+n);e.value="";e.className="";e.readOnly=false;$("f"+n).textContent=""}
@@ -195,7 +195,7 @@ else{S.wrong.push({v:q.v,a:a.map(x=>x.trim())});$("msg").textContent="아쉬워�
 $("sc").textContent=`맞힌 문제 ${S.ok}`;$("act").textContent=S.i+1<S.list.length?"다음 문제":"결과 보기";S.checked=true;$("act").focus()}
 function next(){if(S.i+1<S.list.length){S.i++;drawQ()}else finish()}
 function send(){if(!SHEET_URL){$("sent").textContent="(결과 전송 주소가 아직 설정되지 않았어요)";return}
-const q=x=>find(x.v),body={total:S.list.length,done:S.done,ok:S.ok,wrong:S.wrong.map(w=>`${w.v}: ${w.a[0]||"-"} / ${w.a[1]||"-"} (정답 ${q(w).a.join("/")} / ${q(w).b.join("/")})`).join("\n")};
+const q=x=>find(x.v),body={kind:S.kind||"새 시험",total:S.list.length,done:S.done,ok:S.ok,wrong:S.wrong.map(w=>`${w.v}: ${w.a[0]||"-"} / ${w.a[1]||"-"} (정답 ${q(w).a.join("/")} / ${q(w).b.join("/")})`).join("\n")};
 $("sent").textContent="선생님께 결과를 보내는 중…";
 fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(()=>{$("sent").textContent="✔ 선생님께 결과를 보냈어요"}).catch(()=>{$("sent").textContent="결과를 보내지 못했어요. 인터넷 연결을 확인해 주세요"})}
 function finish(){show("res");const n=S.done;$("big").textContent=`${S.ok} / ${n}`;
@@ -208,7 +208,7 @@ $("go").addEventListener("click",newSet);
 $("act").addEventListener("click",()=>S.checked?next():check());
 $("f").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(S.checked)next();else if(e.target.id==="p1")$("p2").focus();else check()}});
 $("quit").addEventListener("click",finish);
-$("again").addEventListener("click",()=>begin(shuf(S.wrong.map(w=>w.v))));
+$("again").addEventListener("click",()=>begin(shuf(S.wrong.map(w=>w.v)),"오답 다시"));
 $("home").addEventListener("click",()=>{drawHist();show("start")});
 const GR=[["AAA","세 개가 모두 같아요","A-A-A"],["ABB","과거 = 과거분사","A-B-B"],["ABA","원형 = 과거분사","A-B-A"],["ABC","세 개가 모두 달라요","A-B-C"]];
 const gof=x=>x.v===x.a[0]&&x.a[0]===x.b[0]?"AAA":x.a[0]===x.b[0]?"ABB":x.v===x.b[0]?"ABA":"ABC";
