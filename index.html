@@ -104,6 +104,7 @@ main{max-width:640px;margin:-14px auto 40px;padding:0 16px}
 .opt small{color:var(--mute);font-weight:400}
 .opt[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}
 #go{width:100%;margin-top:16px;font-size:18px}
+#bookBtns{display:grid;gap:10px;margin-top:16px}#bookBtns button{width:100%;font-size:18px}#bookBtns p{margin:0;text-align:center;font-size:14px;color:var(--mute)}
 #hist{margin-top:18px;font-size:14px;color:var(--mute)}
 #hist b{color:var(--ink)}
 #sent{margin-top:14px;font-size:14px;color:var(--mute)}
@@ -112,6 +113,7 @@ main{max-width:640px;margin:-14px auto 40px;padding:0 16px}
   <h2 style="margin:0 0 14px;font-size:20px">테스트 모드</h2>
   <div class="opts" id="opts"></div>
   <button id="go" class="pri">시작하기</button>
+  <div id="bookBtns" style="display:none"><button id="bCont" class="pri"></button><button id="bNew" class="sec"></button><p id="bNote"></p></div>
 </section>
 
 <style>
@@ -178,10 +180,17 @@ const all=[...IRR,...REG];const find=v=>all.find(x=>x.v===v);
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let S={view:"start",mode:"all",list:[],i:0,ok:0,done:0,wrong:[],checked:false};
 const show=v=>{S.view=v;for(const s of["guide","entry","start","quiz","res","study"])$(s).style.display=(s===v||(s==="entry"&&v==="start"))?(s==="entry"?"flex":"block"):"none";$("homeTop").style.display=(v==="start"||v==="guide")?"none":"flex";window.scrollTo(0,0)};
-function drawOpts(){$("opts").innerHTML=OPTS.map(o=>`<button class="opt" data-k="${o.k}" aria-pressed="${S.mode===o.k}"><span>${o.t}</span><small>${o.d}</small></button>`).join("")}
+const MEET_DEFAULT=IRR.findIndex(x=>x.v==="meet");
+const bookPos=()=>{const p=ls.get("vt-book",null);return p===null?MEET_DEFAULT:p};
+function drawOpts(){$("opts").innerHTML=OPTS.map(o=>`<button class="opt" data-k="${o.k}" aria-pressed="${S.mode===o.k}"><span>${o.t}</span><small>${o.d}</small></button>`).join("");
+const bk=S.mode==="book",p=bookPos(),can=p>0&&p<IRR.length;$("go").style.display=bk?"none":"block";$("bookBtns").style.display=bk?"grid":"none";
+$("bCont").style.display=can?"block":"none";$("bCont").textContent=can?`이어하기 (${IRR[p].v}부터)`:"";
+$("bNew").textContent="처음부터 (become부터)";$("bNew").className=can?"sec":"pri";
+$("bNote").textContent=p>=IRR.length?"마지막 단어(write)까지 다 풀었어요 👏":can?`지난번에 ${IRR[p-1].v}까지 풀었어요`:""}
+function bookStart(from){S.off=from;begin(IRR.slice(from).map(x=>x.v),`교재 순서 (${IRR[from].v}부터)`)}
 function drawHist(){}
 function begin(list,kind){S.kind=kind;S.list=list;S.i=0;S.ok=0;S.done=0;S.wrong=[];S.checked=false;show("quiz");drawQ()}
-function newSet(){if(S.mode==="book")return begin(IRR.map(x=>x.v),"교재 순서");const reg=shuf(REG).slice(0,5);let l=shuf([...IRR,...reg]);if(S.mode!=="all")l=l.slice(0,+S.mode);begin(l.map(x=>x.v),"새 시험")}
+function newSet(){const reg=shuf(REG).slice(0,5);let l=shuf([...IRR,...reg]);if(S.mode!=="all")l=l.slice(0,+S.mode);begin(l.map(x=>x.v),"새 시험")}
 function drawQ(){const q=find(S.list[S.i]);$("cnt").textContent=`${S.i+1} / ${S.list.length}`;$("sc").textContent=`맞힌 문제 ${S.ok}`;$("prog").style.width=S.i/S.list.length*100+"%";
 $("kind").textContent=q.r?"규칙":"불규칙";$("verb").textContent=q.v;$("hint").textContent=HINT[q.v]||"";
 for(const n of[1,2]){const e=$("p"+n);e.value="";e.className="";e.readOnly=false;$("f"+n).textContent=""}
@@ -190,7 +199,7 @@ function check(){const q=find(S.list[S.i]);const a=[$("p1").value,$("p2").value]
 if(!a[0].trim()&&!a[1].trim()){$("msg").textContent="답을 적어 주세요";$("msg").style.color="var(--mute)";return}
 const r1=q.a.includes(norm(a[0])),r2=q.b.includes(norm(a[1]));
 [[1,r1,q.a],[2,r2,q.b]].forEach(([n,r,ans])=>{const e=$("p"+n);e.className=r?"right":"wrong";e.readOnly=true;$("f"+n).textContent=r?"":"정답: "+ans.join(" / ")});
-S.done++;if(r1&&r2){S.ok++;$("msg").textContent="정답이에요!";$("msg").style.color="var(--ok)"}
+S.done++;if(String(S.kind).startsWith("교재 순서"))ls.set("vt-book",(S.off||0)+S.i+1);if(r1&&r2){S.ok++;$("msg").textContent="정답이에요!";$("msg").style.color="var(--ok)"}
 else{S.wrong.push({v:q.v,a:a.map(x=>x.trim())});$("msg").textContent="아쉬워요. 파란 글씨를 확인하세요";$("msg").style.color="var(--red)"}
 $("sc").textContent=`맞힌 문제 ${S.ok}`;$("act").textContent=S.i+1<S.list.length?"다음 문제":"결과 보기";S.checked=true;$("act").focus()}
 function next(){if(S.i+1<S.list.length){S.i++;drawQ()}else finish()}
@@ -205,11 +214,13 @@ $("again").style.display=S.wrong.length?"block":"none";
 $("sent").textContent="";if(n)send();}
 $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b){S.mode=b.dataset.k;drawOpts()}});
 $("go").addEventListener("click",newSet);
+$("bCont").addEventListener("click",()=>bookStart(bookPos()));
+$("bNew").addEventListener("click",()=>bookStart(0));
 $("act").addEventListener("click",()=>S.checked?next():check());
 $("f").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(S.checked)next();else if(e.target.id==="p1")$("p2").focus();else check()}});
 $("quit").addEventListener("click",finish);
 $("again").addEventListener("click",()=>begin(shuf(S.wrong.map(w=>w.v)),"오답 다시"));
-$("home").addEventListener("click",()=>{drawHist();show("start")});
+$("home").addEventListener("click",()=>{drawOpts();show("start")});
 const GR=[["AAA","세 개가 모두 같아요","A-A-A"],["ABB","과거 = 과거분사","A-B-B"],["ABA","원형 = 과거분사","A-B-A"],["ABC","세 개가 모두 달라요","A-B-C"]];
 const gof=x=>x.v===x.a[0]&&x.a[0]===x.b[0]?"AAA":x.a[0]===x.b[0]?"ABB":x.v===x.b[0]?"ABA":"ABC";
 let SV={grp:false,hide:false};
@@ -223,8 +234,8 @@ $("tR").addEventListener("click",()=>tab(true));$("tI").addEventListener("click"
 $("oBook").addEventListener("click",()=>{SV.grp=false;drawIrr()});$("oGrp").addEventListener("click",()=>{SV.grp=true;drawIrr()});
 $("oHide").addEventListener("click",()=>{SV.hide=!SV.hide;drawIrr()});
 $("irrList").addEventListener("click",e=>{const c=e.target.closest("td.ans");if(c)c.classList.toggle("show")});
-$("back").addEventListener("click",()=>{drawHist();show("start")});
-$("homeTop").addEventListener("click",()=>show("start"));
+$("back").addEventListener("click",()=>{drawOpts();show("start")});
+$("homeTop").addEventListener("click",()=>{drawOpts();show("start")});
 let dp=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("instBtn").style.display="block"});
 addEventListener("appinstalled",()=>{$("gDone").checked=true;$("gStart").disabled=false;$("instBtn").style.display="none"});
