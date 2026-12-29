@@ -170,7 +170,7 @@ const SHEET_URL="https://script.google.com/macros/s/AKfycbx1B1k3dMtN87xwyOxBPrk-
 const IRR="become became become|begin began begun|blow blew blown|break broke broken|bring brought brought|build built built|buy bought bought|catch caught caught|choose chose chosen|cost cost cost|cut cut cut|do did done|draw drew drawn|drink drank drunk|drive drove driven|eat ate eaten|fall fell fallen|feed fed fed|feel felt felt|fight fought fought|find found found|fly flew flown|forget forgot forgotten|freeze froze frozen|get got got/gotten|give gave given|go went gone|grow grew grown|have had had|hear heard heard|hide hid hidden|hit hit hit|hold held held|hurt hurt hurt|keep kept kept|know knew known|lead led led|leave left left|lend lent lent|let let let|lie lay lain|lose lost lost|make made made|meet met met|pay paid paid|put put put|read read read|ride rode ridden|ring rang rung|rise rose risen|run ran run|say said said|see saw seen|sell sold sold|send sent sent|set set set|shake shook shaken|steal stole stolen|shoot shot shot|show showed shown|shut shut shut|sing sang sung|sit sat sat|sleep slept slept|speak spoke spoken|spend spent spent|stand stood stood|swim swam swum|take took taken|teach taught taught|tear tore torn|tell told told|think thought thought|throw threw thrown|understand understood understood|wear wore worn|win won won|write wrote written".split("|").map(s=>{const[v,a,b]=s.split(" ");return{v,a:[a],b:b.split("/"),r:0}});
 const REG="help helped|move moved|study studied|stop stopped|walk walked|like liked|cry cried|plan planned|play played|try tried|drop dropped|visit visited|live lived|stay stayed|watch watched|use used|carry carried|enjoy enjoyed|shop shopped|hug hugged".split("|").map(s=>{const[v,a]=s.split(" ");return{v,a:[a],b:[a],r:1}});
 const HINT={lie:"(눕다)",read:"과거·과거분사는 [red]로 읽어요"};
-const OPTS=[{k:"all",t:"전체 83문제",d:"불규칙 78 + 규칙 5"},{k:"40",t:"40문제",d:"랜덤으로 섞어서"},{k:"20",t:"20문제",d:"짧게 연습"}];
+const OPTS=[{k:"book",t:"교재 순서대로",d:"표 순서 그대로 82문제"},{k:"all",t:"전체 83문제",d:"랜덤으로 섞어서"},{k:"40",t:"40문제",d:"랜덤으로 일부만"},{k:"20",t:"20문제",d:"짧게 연습"}];
 const $=i=>document.getElementById(i);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().replace(/\[.*?\]/g,"").replace(/\s+/g," ").trim();
@@ -181,7 +181,7 @@ const show=v=>{S.view=v;for(const s of["guide","entry","start","quiz","res","stu
 function drawOpts(){$("opts").innerHTML=OPTS.map(o=>`<button class="opt" data-k="${o.k}" aria-pressed="${S.mode===o.k}"><span>${o.t}</span><small>${o.d}</small></button>`).join("")}
 function drawHist(){}
 function begin(list,kind){S.kind=kind;S.list=list;S.i=0;S.ok=0;S.done=0;S.wrong=[];S.checked=false;show("quiz");drawQ()}
-function newSet(){const reg=shuf(REG).slice(0,5);let l=shuf([...IRR,...reg]);if(S.mode!=="all")l=l.slice(0,+S.mode);begin(l.map(x=>x.v),"새 시험")}
+function newSet(){if(S.mode==="book")return begin(["help","move","study","stop",...IRR.map(x=>x.v)],"교재 순서");const reg=shuf(REG).slice(0,5);let l=shuf([...IRR,...reg]);if(S.mode!=="all")l=l.slice(0,+S.mode);begin(l.map(x=>x.v),"새 시험")}
 function drawQ(){const q=find(S.list[S.i]);$("cnt").textContent=`${S.i+1} / ${S.list.length}`;$("sc").textContent=`맞힌 문제 ${S.ok}`;$("prog").style.width=S.i/S.list.length*100+"%";
 $("kind").textContent=q.r?"규칙":"불규칙";$("verb").textContent=q.v;$("hint").textContent=HINT[q.v]||"";
 for(const n of[1,2]){const e=$("p"+n);e.value="";e.className="";e.readOnly=false;$("f"+n).textContent=""}
